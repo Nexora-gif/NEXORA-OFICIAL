@@ -1,7 +1,7 @@
 import { m } from 'framer-motion'
-import { Check, PenLine } from 'lucide-react'
+import { Check, PenLine, X } from 'lucide-react'
 import { useState } from 'react'
-import { CARE, SINGLE_CHANGE, mxn, wa } from '../content.js'
+import { CARE, CARE_COMPARE, SINGLE_CHANGE, mxn, wa } from '../content.js'
 import { EASE, Eyebrow, Headline, Reveal, WhatsAppIcon } from './ui.jsx'
 
 export default function Care() {
@@ -101,18 +101,44 @@ export default function Care() {
                 </p>
 
                 <ul className={`mt-8 flex flex-1 flex-col gap-4 border-t pt-8 ${f ? 'border-ink/10' : 'border-paper/10'}`}>
-                  {plan.features.map((feat) => (
-                    <li key={feat} className={`flex gap-3 text-[0.95rem] leading-snug ${f ? 'text-ink/80' : 'text-paper/80'}`}>
-                      <span
-                        className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${
-                          f ? 'bg-blue text-white' : 'border border-paper/25'
-                        }`}
-                      >
-                        <Check size={12} strokeWidth={2.5} />
-                      </span>
-                      {feat}
-                    </li>
-                  ))}
+                  {CARE_COMPARE.map((row) => {
+                    const value = row.values[i]
+                    if (!value)
+                      return (
+                        <li key={row.label} className="flex gap-3 text-[0.95rem] leading-snug text-paper/35">
+                          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-paper/20">
+                            <X size={11} strokeWidth={2.5} />
+                          </span>
+                          <span className="line-through decoration-1">
+                            {row.label}
+                            <span className="sr-only"> (no incluido)</span>
+                          </span>
+                        </li>
+                      )
+                    return (
+                      <li key={row.label} className={`flex gap-3 text-[0.95rem] leading-snug ${f ? 'text-ink/85' : 'text-paper/85'}`}>
+                        <span
+                          className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${
+                            f ? 'bg-blue text-white' : 'bg-paper text-ink'
+                          }`}
+                        >
+                          <Check size={12} strokeWidth={3} />
+                        </span>
+                        <span className="flex-1">
+                          {row.label}
+                          {typeof value === 'string' && (
+                            <span
+                              className={`ml-2 inline-block rounded-full px-2 py-0.5 text-[0.72rem] font-semibold whitespace-nowrap ${
+                                f ? 'bg-ink/8 text-ink' : 'bg-paper/10 text-paper'
+                              }`}
+                            >
+                              {value}
+                            </span>
+                          )}
+                        </span>
+                      </li>
+                    )
+                  })}
                 </ul>
 
                 <a

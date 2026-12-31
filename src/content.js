@@ -86,14 +86,8 @@ export const PLANS = [
     name: 'Esencial',
     price: 3490,
     pitch: 'Para arrancar con una página profesional que ya vende.',
+    ideal: 'Negocios nuevos, food trucks, menús cortos',
     time: 'Lista en ~7 días',
-    features: [
-      'Una página con tu menú o catálogo, hasta 30 productos',
-      'Pedidos directo a tu WhatsApp',
-      'Horario, ubicación y botón de Google Maps',
-      'Vista previa al compartir en WhatsApp e Instagram',
-      '15 días de ajustes incluidos',
-    ],
   },
   {
     id: 'signature',
@@ -101,30 +95,49 @@ export const PLANS = [
     price: 5990,
     featured: true,
     pitch: 'La experiencia completa, como Aroma y Sorella.',
+    ideal: 'Cafeterías, restaurantes, pastelerías, gyms',
     time: 'Lista en ~2 semanas',
-    features: [
-      'Todo lo de Esencial, sin límite de productos',
-      'Menú con pestañas, buscador y animaciones de marca',
-      '1 herramienta a medida: reservaciones, cotizador o diseñador',
-      'Dominio propio .com o .com.mx por 1 año',
-      'Lista para aparecer en Google',
-      '30 días de ajustes incluidos',
-    ],
   },
   {
     id: 'medida',
     name: 'A la medida',
     price: 9990,
     pitch: 'Para marcas con historia, varias sucursales o un proyecto especial.',
+    ideal: 'Marcas reconocidas y cadenas locales',
     time: 'Fecha según el proyecto',
-    features: [
-      'Todo lo de Signature',
-      'Dirección de arte y diseño 100% a la medida',
-      'Varias sucursales, idiomas o menús',
-      'Las herramientas que tu negocio necesite',
-      '60 días de acompañamiento prioritario',
-    ],
   },
+]
+
+/**
+ * Qué incluye cada paquete, en orden [Esencial, Signature, A la medida].
+ * true = incluido, false = no incluido, texto = incluido con ese detalle.
+ * card: true = también se muestra en la tarjeta del paquete.
+ */
+export const COMPARE = [
+  { group: 'Tu página' },
+  { label: 'Diseño con tus colores y tu logo', values: [true, true, '100% a la medida'] },
+  { label: 'Productos en el menú o catálogo', values: ['Hasta 30', 'Sin límite', 'Sin límite'], card: true },
+  { label: 'Hecha para celular y computadora', values: [true, true, true] },
+  { label: 'Horario, ubicación y Google Maps', values: [true, true, true] },
+  { label: 'Vista previa al compartir en WhatsApp e Instagram', values: [true, true, true] },
+  { label: 'Menú con pestañas, buscador y animaciones', values: [false, true, true], card: true },
+  { label: 'Varias sucursales, idiomas o menús', values: [false, false, true], card: true },
+  { group: 'Ventas' },
+  { label: 'Pedidos directo a tu WhatsApp, sin comisiones', values: [true, true, true], card: true },
+  { label: 'Herramienta a medida: reservaciones, cotizador o diseñador', values: [false, '1 herramienta', 'Las que necesites'], card: true },
+  { label: 'Lista para aparecer en Google', values: [false, true, true], card: true },
+  { group: 'Entrega' },
+  { label: 'Dominio propio .com o .com.mx por 1 año', values: [false, true, true], card: true },
+  { label: 'Ajustes incluidos después de entregar', values: ['15 días', '30 días', '60 días'], card: true },
+  { label: 'Acompañamiento prioritario', values: [false, false, true] },
+]
+
+/** Lo que ningún paquete incluye, dicho de frente para evitar malentendidos. */
+export const NOT_INCLUDED = [
+  ['Sesión de fotos profesional', 'Usamos tus fotos; si aún no tienes, fotos de referencia marcadas.'],
+  ['Cobro con tarjeta en la página', 'Los pedidos llegan a tu WhatsApp y tú cobras como ya lo haces.'],
+  ['Renovación del dominio desde el 2º año', 'Va incluida en el mantenimiento mensual.'],
+  ['Cambios después del periodo de ajustes', 'Con mantenimiento mensual, o $150 por cambio suelto.'],
 ]
 
 export const CARE = [
@@ -133,12 +146,6 @@ export const CARE = [
     name: 'Cuidado',
     price: 390,
     pitch: 'Tu página siempre al día, sin preocuparte.',
-    features: [
-      'Hasta 4 cambios al mes: precios, productos, horarios o fotos',
-      'Respuesta en menos de 48 horas',
-      'Renovación de tu dominio incluida',
-      'Revisión mensual de que todo funcione',
-    ],
   },
   {
     id: 'pro',
@@ -146,15 +153,18 @@ export const CARE = [
     price: 790,
     featured: true,
     pitch: 'Como tener a tu propio equipo digital.',
-    features: [
-      'Cambios sin límite a precios, productos y horarios',
-      'Promociones y banners cuando los necesites',
-      'Tematizamos tu página por temporada: San Valentín, Día de Muertos, Navidad, Buen Fin…',
-      'Productos de temporada y combos nuevos cada mes',
-      'Respuesta el mismo día',
-      'Renovación de tu dominio incluida',
-    ],
   },
+]
+
+/** Qué incluye cada plan de mantenimiento, en orden [Cuidado, Cuidado Pro]. */
+export const CARE_COMPARE = [
+  { label: 'Cambios de precios, productos, horarios y fotos', values: ['4 al mes', 'Sin límite'] },
+  { label: 'Renovación de tu dominio', values: [true, true] },
+  { label: 'Revisión mensual de que todo funcione', values: [true, true] },
+  { label: 'Promociones y banners cuando los necesites', values: [false, true] },
+  { label: 'Página tematizada por temporada: San Valentín, Día de Muertos, Navidad, Buen Fin…', values: [false, true] },
+  { label: 'Productos de temporada y combos nuevos cada mes', values: [false, true] },
+  { label: 'Tiempo de respuesta', values: ['48 horas', '24 horas'] },
 ]
 
 export const SINGLE_CHANGE = 150

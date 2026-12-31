@@ -6,6 +6,7 @@ import Work from './components/Work.jsx'
 import Features from './components/Features.jsx'
 import Process from './components/Process.jsx'
 import Pricing from './components/Pricing.jsx'
+import TimeSaver from './components/TimeSaver.jsx'
 import Care from './components/Care.jsx'
 import Faq from './components/Faq.jsx'
 import Closing from './components/Closing.jsx'
@@ -26,6 +27,7 @@ export default function App() {
         <Work />
         <Features />
         <Process />
+        <TimeSaver />
         <Pricing />
         <Care />
         <Faq />
