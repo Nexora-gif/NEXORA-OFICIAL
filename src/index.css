@@ -88,3 +88,13 @@ section[id] {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Al guardar la propuesta como PDF: se imprimen los fondos y nada queda a medio animar. */
+@media print {
+  * {
+    opacity: 1 !important;
+    transform: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
