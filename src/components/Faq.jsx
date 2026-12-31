@@ -40,7 +40,7 @@ export default function Faq() {
                       {q}
                       <span
                         className={`grid size-9 shrink-0 place-items-center rounded-full border transition-all duration-500 ${
-                          isOpen ? 'rotate-45 border-blue bg-blue text-white' : 'border-ink/25'
+                          isOpen ? 'rotate-45 border-accent bg-accent text-white' : 'border-ink/25'
                         }`}
                       >
                         <Plus size={16} strokeWidth={2} />

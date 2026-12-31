@@ -25,7 +25,7 @@ export default function MobileCTA() {
             href={WA_VISIT}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-blue font-medium text-white shadow-[0_16px_40px_-10px_rgba(61,134,245,0.6)]"
+            className="flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-accent font-medium text-white shadow-[0_16px_40px_-10px_rgba(210,31,47,0.6)]"
           >
             <WhatsAppIcon className="size-5" />
             Agendar visita gratis

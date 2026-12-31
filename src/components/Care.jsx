@@ -9,7 +9,7 @@ export default function Care() {
 
   return (
     <section id="mantenimiento" className="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-32">
-      <div aria-hidden className="absolute -bottom-40 -left-40 size-[36rem] rounded-full bg-blue/10 blur-[140px]" />
+      <div aria-hidden className="absolute -bottom-40 -left-40 size-[36rem] rounded-full bg-accent/10 blur-[140px]" />
       <div className="relative mx-auto max-w-7xl">
         <Reveal>
           <Eyebrow n="06">Mantenimiento mensual</Eyebrow>
@@ -52,7 +52,7 @@ export default function Care() {
               </button>
             ))}
           </div>
-          <span className="rounded-full bg-blue/15 px-3 py-1.5 text-[0.78rem] font-medium text-blue">2 meses gratis al año</span>
+          <span className="rounded-full bg-accent/15 px-3 py-1.5 text-[0.78rem] font-medium text-accent-soft">2 meses gratis al año</span>
         </Reveal>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
@@ -75,7 +75,7 @@ export default function Care() {
                 }`}
               >
                 {f && (
-                  <span className="absolute -top-3.5 left-7 rounded-full bg-blue px-4 py-1.5 text-[0.7rem] font-semibold tracking-[0.18em] text-white uppercase sm:left-10">
+                  <span className="absolute -top-3.5 left-7 rounded-full bg-accent px-4 py-1.5 text-[0.7rem] font-semibold tracking-[0.18em] text-white uppercase sm:left-10">
                     El más completo
                   </span>
                 )}
@@ -119,7 +119,7 @@ export default function Care() {
                       <li key={row.label} className={`flex gap-3 text-[0.95rem] leading-snug ${f ? 'text-ink/85' : 'text-paper/85'}`}>
                         <span
                           className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${
-                            f ? 'bg-blue text-white' : 'bg-paper text-ink'
+                            f ? 'bg-accent text-white' : 'bg-paper text-ink'
                           }`}
                         >
                           <Check size={12} strokeWidth={3} />
@@ -158,7 +158,7 @@ export default function Care() {
         </div>
 
         <Reveal className="mt-6 flex items-start gap-4 rounded-3xl border border-paper/10 p-6 sm:items-center sm:p-7">
-          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-ink-3 text-blue">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-ink-3 text-accent-soft">
             <PenLine size={20} strokeWidth={1.5} />
           </span>
           <p className="text-[0.98rem] leading-relaxed text-paper/70">

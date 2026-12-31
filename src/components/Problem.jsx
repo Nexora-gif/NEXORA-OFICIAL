@@ -48,7 +48,7 @@ export default function Problem() {
           </Reveal>
 
           <Reveal delay={0.12} className="relative overflow-hidden rounded-3xl bg-ink p-7 text-paper sm:p-10">
-            <div aria-hidden className="absolute -top-24 -right-24 size-72 rounded-full bg-blue/25 blur-[90px]" />
+            <div aria-hidden className="absolute -top-24 -right-24 size-72 rounded-full bg-accent/25 blur-[90px]" />
             <p className="relative text-[0.75rem] font-medium tracking-[0.22em] text-paper/60 uppercase">Con Nexora</p>
             <ul className="relative mt-6 flex flex-col">
               {AFTER.map((item, i) => (
@@ -60,7 +60,7 @@ export default function Problem() {
                   viewport={{ once: true, margin: '-80px' }}
                   transition={{ duration: 0.7, ease: EASE, delay: 0.5 + i * 0.12 }}
                 >
-                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-blue text-white">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-white">
                     <Check size={14} strokeWidth={2.5} />
                   </span>
                   <span className="text-[1.05rem]">{item}</span>

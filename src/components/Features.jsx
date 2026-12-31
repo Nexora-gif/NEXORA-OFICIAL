@@ -32,7 +32,7 @@ export default function Features() {
                 transition={{ duration: 0.8, ease: EASE, delay: (i % 4) * 0.08 }}
                 className="group bg-paper p-7 transition-colors duration-500 hover:bg-white sm:p-8"
               >
-                <span className="grid size-12 place-items-center rounded-2xl bg-ink text-paper transition-colors duration-500 group-hover:bg-blue">
+                <span className="grid size-12 place-items-center rounded-2xl bg-ink text-paper transition-colors duration-500 group-hover:bg-accent">
                   <Icon size={22} strokeWidth={1.5} />
                 </span>
                 <h3 className="mt-6 font-serif text-[1.9rem] leading-none">{title}</h3>

@@ -28,12 +28,12 @@ export default function Process() {
           <m.span
             aria-hidden
             style={{ scaleY: fill }}
-            className="absolute top-0 bottom-0 left-[1.2rem] w-px origin-top bg-blue lg:hidden"
+            className="absolute top-0 bottom-0 left-[1.2rem] w-px origin-top bg-accent lg:hidden"
           />
           <m.span
             aria-hidden
             style={{ scaleX: fill }}
-            className="absolute top-[1.2rem] left-0 hidden h-px w-full origin-left bg-blue lg:block"
+            className="absolute top-[1.2rem] left-0 hidden h-px w-full origin-left bg-accent lg:block"
           />
           {STEPS.map(([title, text], i) => (
             <m.li

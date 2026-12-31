@@ -5,13 +5,16 @@
 
 /* Colores de la marca: cámbialos aquí para ajustarlos al logo. */
 @theme {
-  --color-ink: #0f1116;
-  --color-ink-2: #161922;
-  --color-ink-3: #1e2230;
-  --color-paper: #f3f0e9;
-  --color-paper-2: #e8e3d8;
-  --color-blue: #3d86f5;
-  --color-blue-deep: #1f5fd1;
+  /* Negro, crema y rojo del logo. */
+  --color-ink: #121212;
+  --color-ink-2: #1a1a1a;
+  --color-ink-3: #252525;
+  --color-paper: #f4f0e8;
+  --color-paper-2: #e9e3d6;
+  --color-accent: #d21f2f;
+  --color-accent-deep: #ad1724;
+  /* Rojo más claro para textos sobre fondo negro, para que se lean bien. */
+  --color-accent-soft: #ff5c66;
   --color-mute: #8b909c;
   --color-stone: #5f5b53;
 
@@ -42,7 +45,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-blue);
+  background: var(--color-accent);
   color: white;
 }
 
@@ -70,7 +73,7 @@ section[id] {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-blue);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 

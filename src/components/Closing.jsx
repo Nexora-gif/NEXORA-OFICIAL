@@ -40,7 +40,7 @@ function Estimator() {
 
   return (
     <div id="cotiza" className="rounded-3xl border border-paper/12 bg-ink-2/80 p-6 backdrop-blur-sm sm:p-9">
-      <p className="text-[0.75rem] font-medium tracking-[0.22em] text-blue uppercase">Cotizador rápido · 20 segundos</p>
+      <p className="text-[0.75rem] font-medium tracking-[0.22em] text-accent-soft uppercase">Cotizador rápido · 20 segundos</p>
 
       <fieldset className="mt-6">
         <legend className="font-serif text-[1.7rem] leading-none">1. ¿Qué negocio tienes?</legend>
@@ -88,7 +88,7 @@ function Estimator() {
           href={wa(message)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex min-h-13 shrink-0 items-center justify-center gap-2.5 rounded-full bg-blue px-6 text-[0.95rem] font-medium text-white transition-colors hover:bg-blue-deep"
+          className="group inline-flex min-h-13 shrink-0 items-center justify-center gap-2.5 rounded-full bg-accent px-6 text-[0.95rem] font-medium text-white transition-colors hover:bg-accent-deep"
         >
           <WhatsAppIcon className="size-[18px]" />
           Enviar y agendar visita
@@ -102,7 +102,7 @@ function Estimator() {
 export default function Closing() {
   return (
     <section id="contacto" className="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-32">
-      <div aria-hidden className="absolute top-0 left-1/2 h-[40rem] w-[70rem] -translate-x-1/2 rounded-full bg-blue/15 blur-[160px]" />
+      <div aria-hidden className="absolute top-0 left-1/2 h-[40rem] w-[70rem] -translate-x-1/2 rounded-full bg-accent/15 blur-[160px]" />
       <div className="relative mx-auto max-w-7xl">
         <div className="text-center">
           <Reveal className="flex justify-center">
@@ -133,7 +133,7 @@ export default function Closing() {
               href={WA_VISIT}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-1 flex-col justify-between rounded-3xl bg-blue p-7 text-white transition-colors hover:bg-blue-deep sm:p-9"
+              className="group flex flex-1 flex-col justify-between rounded-3xl bg-accent p-7 text-white transition-colors hover:bg-accent-deep sm:p-9"
             >
               <WhatsAppIcon className="size-9" />
               <span className="mt-10 block">

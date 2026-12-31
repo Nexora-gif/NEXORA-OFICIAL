@@ -8,7 +8,7 @@ export default function Marquee() {
         {row.map((g, i) => (
           <span key={i} className="flex items-center gap-10 font-serif text-[2rem] leading-none uppercase sm:text-[2.4rem]">
             <span className={i % 2 ? 'italic' : ''}>{g}</span>
-            <span className="size-2.5 bg-blue" />
+            <span className="size-2.5 bg-accent" />
           </span>
         ))}
       </div>

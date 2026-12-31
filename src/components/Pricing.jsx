@@ -29,16 +29,16 @@ function Plan({ plan, index }) {
       transition={{ duration: 0.9, ease: EASE, delay: index * 0.1 }}
       className={`relative flex flex-col rounded-3xl p-7 sm:p-9 ${
         f
-          ? 'order-first bg-ink text-paper shadow-[0_40px_100px_-30px_rgba(15,17,22,0.55)] ring-2 ring-blue lg:order-none lg:-my-8 lg:py-12'
+          ? 'order-first bg-ink text-paper shadow-[0_40px_100px_-30px_rgba(15,17,22,0.55)] ring-2 ring-accent lg:order-none lg:-my-8 lg:py-12'
           : 'border border-ink/12 bg-white/60'
       }`}
     >
       {f && (
         <>
           <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl">
-            <div className="absolute -top-28 -right-20 size-72 rounded-full bg-blue/30 blur-[90px]" />
+            <div className="absolute -top-28 -right-20 size-72 rounded-full bg-accent/30 blur-[90px]" />
           </div>
-          <span className="absolute -top-3.5 left-7 rounded-full bg-blue px-4 py-1.5 text-[0.7rem] font-semibold tracking-[0.18em] text-white uppercase sm:left-9">
+          <span className="absolute -top-3.5 left-7 rounded-full bg-accent px-4 py-1.5 text-[0.7rem] font-semibold tracking-[0.18em] text-white uppercase sm:left-9">
             ★ Más elegido
           </span>
         </>
@@ -59,21 +59,21 @@ function Plan({ plan, index }) {
       <div className={`relative mt-7 border-b pb-7 ${rule}`}>
         <p className={`text-[0.75rem] tracking-[0.2em] uppercase ${soft}`}>Desde</p>
         <p className="mt-1 flex items-start gap-1">
-          <span className={`mt-2 font-serif text-3xl ${f ? 'text-blue' : 'text-ink/50'}`}>$</span>
+          <span className={`mt-2 font-serif text-3xl ${f ? 'text-accent-soft' : 'text-ink/50'}`}>$</span>
           <span className="font-serif text-[clamp(4.5rem,9vw,5.6rem)] leading-[0.85] tabular-nums">
             {plan.price.toLocaleString('es-MX')}
           </span>
         </p>
         <p className={`mt-3 text-[0.8rem] ${soft}`}>MXN · pago único, sin rentas</p>
         {f && (
-          <p className="mt-4 rounded-2xl bg-blue/15 px-4 py-3 text-[0.85rem] leading-snug text-paper/90">
+          <p className="mt-4 rounded-2xl bg-accent/15 px-4 py-3 text-[0.85rem] leading-snug text-paper/90">
             Solo <span className="font-semibold text-white">{mxn(STEP_UP)} más</span> que Esencial y trae{' '}
             <span className="font-semibold text-white">{EXTRA} cosas</span> que Esencial no incluye.
           </p>
         )}
       </div>
 
-      <p className={`relative mt-7 text-[0.72rem] font-semibold tracking-[0.2em] uppercase ${f ? 'text-blue' : 'text-ink'}`}>
+      <p className={`relative mt-7 text-[0.72rem] font-semibold tracking-[0.2em] uppercase ${f ? 'text-accent-soft' : 'text-ink'}`}>
         Incluye
       </p>
       <ul className="relative mt-4 flex flex-col gap-3.5">
@@ -81,7 +81,7 @@ function Plan({ plan, index }) {
           const value = row.values[index]
           return (
             <li key={row.label} className={`flex gap-3 text-[0.93rem] leading-snug ${f ? 'text-paper/90' : 'text-ink/85'}`}>
-              <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${f ? 'bg-blue text-white' : 'bg-ink text-paper'}`}>
+              <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${f ? 'bg-accent text-white' : 'bg-ink text-paper'}`}>
                 <Check size={12} strokeWidth={3} />
               </span>
               <span className="flex-1">
@@ -119,7 +119,7 @@ function Plan({ plan, index }) {
         target="_blank"
         rel="noopener noreferrer"
         className={`relative mt-10 inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full text-[0.95rem] font-medium transition-colors duration-300 ${
-          f ? 'bg-blue text-white hover:bg-blue-deep' : 'bg-ink text-paper hover:bg-ink-3'
+          f ? 'bg-accent text-white hover:bg-accent-deep' : 'bg-ink text-paper hover:bg-ink-3'
         }`}
       >
         <WhatsAppIcon className="size-[18px]" />
@@ -132,7 +132,7 @@ function Plan({ plan, index }) {
 function Cell({ value, featured }) {
   if (value === true)
     return (
-      <span className={`mx-auto grid size-6 place-items-center rounded-full ${featured ? 'bg-blue text-white' : 'bg-ink text-paper'}`}>
+      <span className={`mx-auto grid size-6 place-items-center rounded-full ${featured ? 'bg-accent text-white' : 'bg-ink text-paper'}`}>
         <Check size={13} strokeWidth={3} />
         <span className="sr-only">Incluido</span>
       </span>
@@ -199,7 +199,7 @@ function Comparison() {
                 {COMPARE.map((row, i) =>
                   row.group ? (
                     <tr key={row.group}>
-                      <th scope="colgroup" className="pt-8 pb-3 text-[0.72rem] font-semibold tracking-[0.2em] text-blue uppercase">
+                      <th scope="colgroup" className="pt-8 pb-3 text-[0.72rem] font-semibold tracking-[0.2em] text-accent uppercase">
                         {row.group}
                       </th>
                       {/* Celdas vacías para que la columna destacada no se corte */}

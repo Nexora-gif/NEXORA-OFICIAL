@@ -49,7 +49,7 @@ function Pings() {
           </span>
           <span className="min-w-0 text-[0.8rem] leading-snug">
             <span className="flex items-center gap-1.5 font-semibold text-paper">
-              <Icon size={13} strokeWidth={2} className="text-blue" />
+              <Icon size={13} strokeWidth={2} className="text-accent-soft" />
               {title}
               <span className="ml-auto pl-2 text-[0.7rem] font-normal text-paper/45">ahora</span>
             </span>
@@ -74,15 +74,15 @@ export default function Hero() {
     <section ref={ref} id="inicio" className="relative isolate overflow-hidden">
       {/* Fondo: brillo azul y retícula tenue */}
       <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute -top-40 right-[-10%] h-[42rem] w-[42rem] rounded-full bg-blue/20 blur-[140px]" />
-        <div className="absolute bottom-[-20%] left-[-10%] h-[30rem] w-[30rem] rounded-full bg-blue/10 blur-[120px]" />
+        <div className="absolute -top-40 right-[-10%] h-[42rem] w-[42rem] rounded-full bg-accent/20 blur-[140px]" />
+        <div className="absolute bottom-[-20%] left-[-10%] h-[30rem] w-[30rem] rounded-full bg-accent/10 blur-[120px]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(243,240,233,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(243,240,233,0.045)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
       </div>
 
       <div className="mx-auto grid min-h-svh max-w-7xl items-center gap-14 px-5 pt-28 pb-16 sm:px-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:pt-24">
         <m.div style={{ y: textY, opacity: fadeOut }}>
           <m.p {...fade(0.2)} className="flex items-center gap-3 text-[0.75rem] font-medium tracking-[0.22em] text-paper/70 uppercase">
-            <span aria-hidden className="size-2 bg-blue" />
+            <span aria-hidden className="size-2 bg-accent" />
             Infraestructura digital para negocios
           </m.p>
 
@@ -101,7 +101,7 @@ export default function Hero() {
             ))}
           </h1>
 
-          <m.p {...fade(0.95)} className="mt-5 font-serif text-[clamp(2rem,5vw,3rem)] leading-none text-blue italic">
+          <m.p {...fade(0.95)} className="mt-5 font-serif text-[clamp(2rem,5vw,3rem)] leading-none text-accent-soft italic">
             Necesita una que venda.
           </m.p>
 
@@ -125,9 +125,9 @@ export default function Hero() {
             className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-paper/10 pt-6 text-[0.8rem] tracking-[0.14em] text-paper/55 uppercase"
           >
             <li>Pago único</li>
-            <li aria-hidden className="text-blue">■</li>
+            <li aria-hidden className="text-accent-soft">■</li>
             <li>Sin comisiones</li>
-            <li aria-hidden className="text-blue">■</li>
+            <li aria-hidden className="text-accent-soft">■</li>
             <li>Visita sin costo</li>
           </m.ul>
         </m.div>

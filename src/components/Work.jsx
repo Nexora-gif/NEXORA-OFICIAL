@@ -59,7 +59,7 @@ export default function Work() {
 
   return (
     <section id="trabajo" className="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-32">
-      <div aria-hidden className="absolute top-1/3 left-1/2 h-[36rem] w-[56rem] -translate-x-1/2 rounded-full bg-blue/10 blur-[150px]" />
+      <div aria-hidden className="absolute top-1/3 left-1/2 h-[36rem] w-[56rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[150px]" />
       <div className="relative mx-auto max-w-7xl">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -123,7 +123,7 @@ export default function Work() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.5, ease: EASE }}
             >
-              <p className="text-[0.75rem] font-medium tracking-[0.22em] text-blue uppercase">{project.kind}</p>
+              <p className="text-[0.75rem] font-medium tracking-[0.22em] text-accent-soft uppercase">{project.kind}</p>
               <h3 className="display mt-4 text-[clamp(3.5rem,8vw,6.5rem)]">{project.name}</h3>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/75">{project.text}</p>
 
@@ -136,7 +136,7 @@ export default function Work() {
                     transition={{ delay: 0.2 + i * 0.08 }}
                     className="flex items-center gap-3 bg-ink p-4 text-[0.9rem] text-paper/85 sm:p-5"
                   >
-                    <span aria-hidden className="size-1.5 shrink-0 bg-blue" />
+                    <span aria-hidden className="size-1.5 shrink-0 bg-accent" />
                     {f}
                   </m.li>
                 ))}
@@ -163,7 +163,7 @@ export default function Work() {
                 <span className="border-b border-paper/30 pb-1 transition-colors group-hover:border-paper">
                   Abrir {project.host}
                 </span>
-                <span className="grid size-10 place-items-center rounded-full bg-blue text-white transition-transform duration-500 group-hover:rotate-45">
+                <span className="grid size-10 place-items-center rounded-full bg-accent text-white transition-transform duration-500 group-hover:rotate-45">
                   <ArrowUpRight size={18} />
                 </span>
               </a>

@@ -2,17 +2,22 @@ import { m } from 'framer-motion'
 
 export const EASE = [0.22, 1, 0.36, 1]
 
-/**
- * Logo de Nexora. Si guardas tu logo como public/logo.svg (o .png) y pones su
- * ruta en LOGO_SRC, se usa la imagen en lugar del logotipo escrito.
- */
-const LOGO_SRC = ''
-
-export function Logo({ className = '' }) {
-  if (LOGO_SRC) return <img src={LOGO_SRC} alt="Nexora" className={`h-7 w-auto ${className}`} />
+/** El símbolo del logo: la N en el círculo crema, con el cuadro rojo. */
+export function LogoMark({ className = 'size-9' }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`} aria-label="Nexora">
-      <span aria-hidden className="size-2.5 bg-blue" />
+    <svg viewBox="102 102 820 820" className={className} aria-hidden="true">
+      <circle cx="512" cy="512" r="410" fill="#F4F0E8" />
+      <path d="M328 320h69v426h-69zM397 320l230 303v69L397 392zM627 266h69v357h-69z" fill="#1A1A1A" />
+      <path d="M627 623h69v69h-69z" fill="#D21F2F" />
+    </svg>
+  )
+}
+
+/** Logo completo: símbolo y nombre. */
+export function Logo({ className = '' }) {
+  return (
+    <span className={`inline-flex items-center gap-3 ${className}`} aria-label="Nexora">
+      <LogoMark />
       <span aria-hidden className="font-serif text-[1.55rem] leading-none tracking-[0.2em]">
         NEXORA
       </span>
@@ -26,7 +31,7 @@ export function Eyebrow({ n, children, tone = 'dark', className = '' }) {
   const line = tone === 'dark' ? 'bg-paper/25' : 'bg-ink/25'
   return (
     <p className={`flex items-center gap-3 text-[0.75rem] font-medium tracking-[0.22em] uppercase ${muted} ${className}`}>
-      <span aria-hidden className="size-2 shrink-0 bg-blue" />
+      <span aria-hidden className="size-2 shrink-0 bg-accent" />
       {n && <span className="tabular-nums">Nº {n}</span>}
       <span aria-hidden className={`h-px w-10 ${line}`} />
       <span>{children}</span>
@@ -97,14 +102,14 @@ export const WhatsAppIcon = ({ className = 'size-4' }) => (
 )
 
 const BTN = {
-  blue: 'bg-blue text-white hover:bg-blue-deep',
+  accent: 'bg-accent text-white hover:bg-accent-deep',
   paper: 'bg-paper text-ink hover:bg-white',
   ink: 'bg-ink text-paper hover:bg-ink-3',
   ghostDark: 'border border-paper/25 text-paper hover:border-paper hover:bg-paper/5',
   ghostLight: 'border border-ink/25 text-ink hover:border-ink hover:bg-ink/5',
 }
 
-export function ButtonLink({ href, variant = 'blue', children, className = '', external, ...rest }) {
+export function ButtonLink({ href, variant = 'accent', children, className = '', external, ...rest }) {
   return (
     <a
       href={href}

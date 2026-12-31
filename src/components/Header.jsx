@@ -106,7 +106,7 @@ export default function Header() {
                 href={WA_VISIT}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-blue font-medium text-white"
+                className="flex min-h-14 items-center justify-center gap-2.5 rounded-full bg-accent font-medium text-white"
               >
                 <WhatsAppIcon className="size-5" />
                 Agendar visita gratis
