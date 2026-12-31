@@ -1,26 +1,38 @@
-import { MotionConfig } from 'framer-motion'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
-import Industries from './components/Industries.jsx'
-import LiveCase from './components/LiveCase.jsx'
+import Marquee from './components/Marquee.jsx'
+import Problem from './components/Problem.jsx'
+import Work from './components/Work.jsx'
+import Features from './components/Features.jsx'
+import Process from './components/Process.jsx'
 import Pricing from './components/Pricing.jsx'
+import Care from './components/Care.jsx'
+import Faq from './components/Faq.jsx'
 import Closing from './components/Closing.jsx'
+import Footer from './components/Footer.jsx'
 import MobileCTA from './components/MobileCTA.jsx'
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="grain relative">
-        <Header />
-        <main>
-          <Hero />
-          <Industries />
-          <LiveCase />
-          <Pricing />
-          <Closing />
-        </main>
-        <MobileCTA />
-      </div>
-    </MotionConfig>
+    <>
+      <a href="#inicio" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-paper focus:px-4 focus:py-2 focus:text-ink">
+        Saltar al contenido
+      </a>
+      <Header />
+      <main>
+        <Hero />
+        <Marquee />
+        <Problem />
+        <Work />
+        <Features />
+        <Process />
+        <Pricing />
+        <Care />
+        <Faq />
+        <Closing />
+      </main>
+      <Footer />
+      <MobileCTA />
+    </>
   )
 }

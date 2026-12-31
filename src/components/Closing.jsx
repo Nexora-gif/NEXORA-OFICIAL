@@ -1,117 +1,164 @@
-import { motion } from 'framer-motion'
-import { ArrowUpRight, Eyebrow, InstagramIcon, Logo, PinIcon, Reveal, WhatsAppIcon } from './ui.jsx'
-import { EASE, IG_HANDLE, IG_URL, PHONE_LABEL, WA_DEFAULT } from '../lib.js'
+import { AnimatePresence, m } from 'framer-motion'
+import { ArrowRight, Check } from 'lucide-react'
+import { useState } from 'react'
+import { GIROS, IG_HANDLE, IG_URL, NEEDS, PLANS, WA_VISIT, mxn, wa } from '../content.js'
+import { EASE, Eyebrow, Headline, Reveal, WhatsAppIcon } from './ui.jsx'
 
-const FOUNDERS = [
-  { initials: 'RB', name: 'Ricardo Bustillo', role: 'Estrategia y Marca', n: '01' },
-  { initials: 'ML', name: 'Mauricio Lavié', role: 'Desarrollo y Producto', n: '02' },
-]
+const TYPES = [...GIROS.slice(0, 7), 'Otro']
+// Cómo se lee cada giro dentro del mensaje: "tengo una cafetería".
+const PHRASE = {
+  Cafeterías: 'una cafetería',
+  Restaurantes: 'un restaurante',
+  Pastelerías: 'una pastelería',
+  Gimnasios: 'un gimnasio',
+  'Estéticas y barberías': 'una estética o barbería',
+  Consultorios: 'un consultorio',
+  Boutiques: 'una boutique',
+}
 
-function Founder({ f, index }) {
+function suggest(needs) {
+  if (needs.includes('sucursales')) return PLANS[2]
+  if (needs.some((n) => ['reservas', 'cotizador', 'catalogo', 'dominio'].includes(n))) return PLANS[1]
+  return PLANS[0]
+}
+
+const chip = (on) =>
+  `min-h-11 rounded-full px-4 text-[0.9rem] transition-colors duration-300 ${
+    on ? 'bg-paper text-ink' : 'border border-paper/20 text-paper/80 hover:border-paper/60'
+  }`
+
+/** Cotizador rápido: arma el mensaje de WhatsApp con lo que el cliente necesita. */
+function Estimator() {
+  const [type, setType] = useState('')
+  const [needs, setNeeds] = useState(['pedidos'])
+  const plan = suggest(needs)
+  const toggle = (id) => setNeeds((v) => (v.includes(id) ? v.filter((n) => n !== id) : [...v, id]))
+  const labels = NEEDS.filter(([id]) => needs.includes(id)).map(([, l]) => l.toLowerCase())
+  const message = `Hola Nexora, tengo ${PHRASE[type] ?? 'un negocio'}${
+    labels.length ? ` y me interesa: ${labels.join(', ')}` : ''
+  }. Me sugirieron el paquete ${plan.name} (desde ${mxn(plan.price)}). ¿Agendamos una visita?`
+
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 1, ease: EASE, delay: index * 0.12 }}
-      className="group relative overflow-hidden rounded-[26px] border border-cream/[0.07] bg-coal p-7 sm:p-10"
-    >
-      <div className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full bg-bronze/10 blur-3xl transition-opacity duration-700 group-hover:opacity-100 sm:opacity-60" />
-      <div className="relative flex items-start justify-between">
-        <span className="font-serif text-[5.5rem] font-medium italic leading-[0.8] text-bronze sm:text-[7rem]">{f.initials}</span>
-        <span className="mt-2 text-[0.66rem] font-semibold uppercase tracking-[0.26em] text-cream/35">Socio {f.n}</span>
-      </div>
-      <div className="relative mt-12 flex items-end justify-between gap-4 border-t border-cream/[0.08] pt-6">
-        <div>
-          <h3 className="font-serif text-3xl font-medium leading-tight sm:text-[2.2rem]">{f.name}</h3>
-          <p className="mt-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-cream/55">{f.role}</p>
+    <div id="cotiza" className="rounded-3xl border border-paper/12 bg-ink-2/80 p-6 backdrop-blur-sm sm:p-9">
+      <p className="text-[0.75rem] font-medium tracking-[0.22em] text-blue uppercase">Cotizador rápido · 20 segundos</p>
+
+      <fieldset className="mt-6">
+        <legend className="font-serif text-[1.7rem] leading-none">1. ¿Qué negocio tienes?</legend>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {TYPES.map((t) => (
+            <button key={t} type="button" aria-pressed={type === t} onClick={() => setType(t)} className={chip(type === t)}>
+              {t}
+            </button>
+          ))}
         </div>
-        <span className="mb-1.5 h-3 w-3 shrink-0 bg-wine ring-1 ring-bronze/60" />
+      </fieldset>
+
+      <fieldset className="mt-8">
+        <legend className="font-serif text-[1.7rem] leading-none">2. ¿Qué necesitas?</legend>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {NEEDS.map(([id, label]) => {
+            const on = needs.includes(id)
+            return (
+              <button key={id} type="button" aria-pressed={on} onClick={() => toggle(id)} className={`${chip(on)} inline-flex items-center gap-2`}>
+                {on && <Check size={14} strokeWidth={2.5} />}
+                {label}
+              </button>
+            )
+          })}
+        </div>
+      </fieldset>
+
+      <div className="mt-9 flex flex-col gap-5 border-t border-paper/10 pt-7 sm:flex-row sm:items-end sm:justify-between">
+        <div aria-live="polite">
+          <p className="text-[0.8rem] tracking-[0.18em] text-paper/55 uppercase">Te conviene</p>
+          <AnimatePresence mode="wait">
+            <m.p
+              key={plan.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35, ease: EASE }}
+              className="mt-1 font-serif text-[2.6rem] leading-none"
+            >
+              {plan.name} <span className="text-paper/55 italic">desde {mxn(plan.price)}</span>
+            </m.p>
+          </AnimatePresence>
+        </div>
+        <a
+          href={wa(message)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex min-h-13 shrink-0 items-center justify-center gap-2.5 rounded-full bg-blue px-6 text-[0.95rem] font-medium text-white transition-colors hover:bg-blue-deep"
+        >
+          <WhatsAppIcon className="size-[18px]" />
+          Enviar y agendar visita
+          <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+        </a>
       </div>
-    </motion.article>
+    </div>
   )
 }
 
 export default function Closing() {
   return (
-    <>
-      <section id="socios" className="px-5 py-24 sm:px-8 sm:py-32">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-12 sm:mb-16">
-            <Reveal>
-              <Eyebrow index="04">Socios fundadores</Eyebrow>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h2 className="mt-6 max-w-3xl font-serif text-[2.6rem] font-medium leading-[1.02] sm:text-6xl">
-                Hablas directo con <span className="italic text-bronze">quien lo construye.</span>
-              </h2>
-            </Reveal>
-          </div>
-          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
-            {FOUNDERS.map((f, i) => (
-              <Founder key={f.name} f={f} index={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="contacto" className="relative isolate overflow-hidden border-t border-cream/[0.06] px-5 pb-10 pt-28 sm:px-8 sm:pb-14 sm:pt-40">
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%] bg-[radial-gradient(ellipse_at_50%_100%,rgba(142,27,36,0.28),transparent_65%)]" />
-        <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-px w-2/3 -translate-x-1/2 hairline" />
-
-        <div className="mx-auto max-w-7xl text-center">
+    <section id="contacto" className="relative overflow-hidden px-5 py-24 sm:px-8 sm:py-32">
+      <div aria-hidden className="absolute top-0 left-1/2 h-[40rem] w-[70rem] -translate-x-1/2 rounded-full bg-blue/15 blur-[160px]" />
+      <div className="relative mx-auto max-w-7xl">
+        <div className="text-center">
           <Reveal className="flex justify-center">
-            <Eyebrow index="05">Contacto</Eyebrow>
+            <Eyebrow n="08">Empecemos</Eyebrow>
           </Reveal>
-
-          <h2 className="mx-auto mt-8 max-w-5xl font-serif text-[3.1rem] font-medium leading-[0.98] sm:text-7xl lg:text-[7.5rem]">
-            <Reveal as="span" className="block">
-              Más que diseño.
-            </Reveal>
-            <Reveal as="span" delay={0.12} className="block italic text-bronze">
-              Creamos experiencias.
-            </Reveal>
-          </h2>
-
-          <Reveal delay={0.25}>
-            <div className="mx-auto mt-14 flex max-w-xl flex-col gap-3 sm:flex-row">
-              <a
-                href={WA_DEFAULT}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-1 items-center justify-center gap-3 rounded-full bg-bronze px-7 py-[1.1rem] text-sm font-semibold text-ink transition-colors duration-500 hover:bg-cream"
-              >
-                <WhatsAppIcon className="h-5 w-5" />
-                {PHONE_LABEL}
-              </a>
-              <a
-                href={IG_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-1 items-center justify-center gap-3 rounded-full border border-cream/15 px-7 py-[1.1rem] text-sm font-medium text-cream transition-colors duration-500 hover:border-bronze hover:text-bronze"
-              >
-                <InstagramIcon className="h-5 w-5" />
-                {IG_HANDLE}
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-              </a>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.35}>
-            <p className="mt-8 inline-flex items-center gap-2 text-[0.72rem] uppercase tracking-[0.24em] text-cream/45">
-              <PinIcon className="h-3.5 w-3.5 text-bronze" />
-              Tuxtla Gutiérrez, Chiapas · México
+          <Headline
+            className="mx-auto mt-8 max-w-6xl text-[clamp(2.9rem,8.5vw,7rem)]"
+            lines={[
+              ['El negocio debe verse', false],
+              ['mejor por fuera', false],
+              ['y funcionar mejor', true],
+              ['por dentro.', true],
+            ]}
+          />
+          <Reveal delay={0.3}>
+            <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-paper/70">
+              Agenda una visita gratis. Vamos a tu negocio, te mostramos cómo se vería tu página y te damos el precio exacto.
             </p>
           </Reveal>
         </div>
 
-        <footer className="mx-auto mt-20 flex max-w-7xl sm:mt-28 flex-col items-center justify-between gap-5 border-t border-cream/[0.06] pt-8 sm:flex-row">
-          <Logo className="scale-90" />
-          <p className="text-[0.7rem] tracking-wide text-cream/35">
-            © {new Date().getFullYear()} NEXORA · Estudio de experiencias digitales
-          </p>
-        </footer>
-      </section>
-    </>
+        <div className="mt-16 grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+          <Reveal>
+            <Estimator />
+          </Reveal>
+          <Reveal delay={0.1} className="flex flex-col gap-4">
+            <a
+              href={WA_VISIT}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-1 flex-col justify-between rounded-3xl bg-blue p-7 text-white transition-colors hover:bg-blue-deep sm:p-9"
+            >
+              <WhatsAppIcon className="size-9" />
+              <span className="mt-10 block">
+                <span className="display block text-[3.2rem]">Escríbenos</span>
+                <span className="mt-2 flex items-center gap-2 text-white/85">
+                  WhatsApp · te respondemos rápido
+                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                </span>
+              </span>
+            </a>
+            <a
+              href={IG_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between rounded-3xl border border-paper/12 p-7 transition-colors hover:border-paper/40 sm:p-9"
+            >
+              <span>
+                <span className="block text-[0.75rem] tracking-[0.22em] text-paper/55 uppercase">Instagram</span>
+                <span className="mt-1 block font-serif text-[2.2rem] leading-none">{IG_HANDLE}</span>
+              </span>
+              <ArrowRight size={20} className="text-paper/60 transition-transform group-hover:translate-x-1" />
+            </a>
+          </Reveal>
+        </div>
+      </div>
+    </section>
   )
 }

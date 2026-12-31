@@ -1,44 +1,47 @@
-import { motion } from 'framer-motion'
-import { EASE, srcSet, unsplash } from '../lib.js'
+import { m } from 'framer-motion'
+
+export const EASE = [0.22, 1, 0.36, 1]
+
+/**
+ * Logo de Nexora. Si guardas tu logo como public/logo.svg (o .png) y pones su
+ * ruta en LOGO_SRC, se usa la imagen en lugar del logotipo escrito.
+ */
+const LOGO_SRC = ''
 
 export function Logo({ className = '' }) {
+  if (LOGO_SRC) return <img src={LOGO_SRC} alt="Nexora" className={`h-7 w-auto ${className}`} />
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg viewBox="0 0 36 32" className="h-7 w-auto" aria-hidden="true">
-        <path d="M2 30V2h5.6l13.6 17.2V2h5.6v28h-5.6L7.6 12.8V30z" fill="#F4EFE6" />
-        <rect x="30" y="0" width="5" height="5" fill="#8E1B24" />
-        <rect x="30" y="0" width="5" height="5" fill="none" stroke="#C8A97E" strokeWidth="0.8" />
-      </svg>
-      <span className="font-serif text-[1.35rem] font-medium leading-none tracking-[0.32em] text-cream">
+    <span className={`inline-flex items-center gap-2.5 ${className}`} aria-label="Nexora">
+      <span aria-hidden className="size-2.5 bg-blue" />
+      <span aria-hidden className="font-serif text-[1.55rem] leading-none tracking-[0.2em]">
         NEXORA
       </span>
     </span>
   )
 }
 
-export function Photo({ id, alt, sizes = '100vw', widths = [480, 800, 1200], priority = false, className = '' }) {
+/** "■ Nº 02 —— Texto", la etiqueta de sección de los posts. */
+export function Eyebrow({ n, children, tone = 'dark', className = '' }) {
+  const muted = tone === 'dark' ? 'text-paper/70' : 'text-ink/65'
+  const line = tone === 'dark' ? 'bg-paper/25' : 'bg-ink/25'
   return (
-    <img
-      src={unsplash(id, widths[Math.min(1, widths.length - 1)])}
-      srcSet={srcSet(id, widths)}
-      sizes={sizes}
-      alt={alt}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding="async"
-      fetchPriority={priority ? 'high' : 'auto'}
-      className={className}
-    />
+    <p className={`flex items-center gap-3 text-[0.75rem] font-medium tracking-[0.22em] uppercase ${muted} ${className}`}>
+      <span aria-hidden className="size-2 shrink-0 bg-blue" />
+      {n && <span className="tabular-nums">Nº {n}</span>}
+      <span aria-hidden className={`h-px w-10 ${line}`} />
+      <span>{children}</span>
+    </p>
   )
 }
 
 export function Reveal({ children, delay = 0, y = 28, className = '', as = 'div' }) {
-  const Tag = motion[as]
+  const Tag = m[as]
   return (
     <Tag
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
+      viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.9, ease: EASE, delay }}
     >
       {children}
@@ -46,51 +49,70 @@ export function Reveal({ children, delay = 0, y = 28, className = '', as = 'div'
   )
 }
 
-export function Eyebrow({ index, children, className = '' }) {
+/** Titular que sube línea por línea. lines: [["TEXTO", italic?], ...] */
+export function Headline({ lines, className = '', as = 'h2', delay = 0 }) {
+  const Tag = m[as]
+  // El titular completo decide cuándo entrar; cada línea sube con un pequeño desfase.
   return (
-    <p className={`flex items-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-bronze ${className}`}>
-      {index && <span className="font-serif text-sm italic tracking-normal text-bronze/70">{index}</span>}
-      <span className="h-px w-8 bg-bronze/50" />
-      {children}
-    </p>
+    <Tag
+      className={`display ${className}`}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ staggerChildren: 0.09, delayChildren: delay }}
+    >
+      {lines.map(([text, italic], i) => (
+        <span key={i} className="-mt-[0.16em] block overflow-hidden pt-[0.16em] pb-[0.06em]">
+          <m.span
+            className={`block ${italic ? 'italic' : ''}`}
+            variants={{ hidden: { y: '105%' }, show: { y: '0%' } }}
+            transition={{ duration: 1, ease: EASE }}
+          >
+            {text}
+          </m.span>
+        </span>
+      ))}
+    </Tag>
   )
 }
 
-export const ArrowRight = ({ className = 'h-4 w-4' }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className={className} aria-hidden="true">
-    <path d="M4 12h15M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)
+/** Marco de celular. */
+export function Phone({ children, className = '' }) {
+  return (
+    <div
+      className={`relative aspect-[390/844] rounded-[2.6rem] bg-[#07080b] p-[0.55rem] shadow-[0_50px_120px_-30px_rgba(0,0,0,0.7),inset_0_0_0_1px_rgba(255,255,255,0.08)] ${className}`}
+    >
+      <div className="relative size-full overflow-hidden rounded-[2.1rem] bg-ink-2">
+        {children}
+        <span aria-hidden className="absolute top-2 left-1/2 h-[1.35rem] w-[32%] -translate-x-1/2 rounded-full bg-[#07080b]" />
+      </div>
+    </div>
+  )
+}
 
-export const ArrowUpRight = ({ className = 'h-4 w-4' }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className={className} aria-hidden="true">
-    <path d="M7 17 17 7M8 7h9v9" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)
-
-export const WhatsAppIcon = ({ className = 'h-4 w-4' }) => (
+export const WhatsAppIcon = ({ className = 'size-4' }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
     <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z" />
   </svg>
 )
 
-export const InstagramIcon = ({ className = 'h-4 w-4' }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className={className} aria-hidden="true">
-    <rect x="3" y="3" width="18" height="18" rx="5" />
-    <circle cx="12" cy="12" r="4.2" />
-    <circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none" />
-  </svg>
-)
+const BTN = {
+  blue: 'bg-blue text-white hover:bg-blue-deep',
+  paper: 'bg-paper text-ink hover:bg-white',
+  ink: 'bg-ink text-paper hover:bg-ink-3',
+  ghostDark: 'border border-paper/25 text-paper hover:border-paper hover:bg-paper/5',
+  ghostLight: 'border border-ink/25 text-ink hover:border-ink hover:bg-ink/5',
+}
 
-export const PinIcon = ({ className = 'h-4 w-4' }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className={className} aria-hidden="true">
-    <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" />
-    <circle cx="12" cy="9.5" r="2.5" />
-  </svg>
-)
-
-export const Check = ({ className = 'h-4 w-4' }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className={className} aria-hidden="true">
-    <path d="m5 12.5 4.5 4.5L19 7.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-)
+export function ButtonLink({ href, variant = 'blue', children, className = '', external, ...rest }) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      className={`group inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full px-7 text-[0.95rem] font-medium transition-colors duration-300 ${BTN[variant]} ${className}`}
+      {...rest}
+    >
+      {children}
+    </a>
+  )
+}
